@@ -1,0 +1,318 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.2">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="zh-CN"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;生物富集模拟器&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #0f172a;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #f8fafc;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>flex-direction: column;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>h1 { margin-top: 0; font-size: 24px; color: #38bdf8; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.game-container {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: relative;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>overflow: hidden;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>canvas {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #001a33;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: block;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.ui-panel {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: absolute;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>top: 15px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>left: 15px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: rgba(15, 23, 42, 0.7);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 15px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>pointer-events: none; /* 让鼠标点击能穿透面板 */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.ui-panel h3 { margin: 0 0 10px 0; font-size: 16px; color: #cbd5e1; border-bottom: 1px solid #475569; padding-bottom: 5px;}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.ui-panel p { margin: 5px 0; font-size: 14px; font-weight: bold; }</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.controls {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>gap: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-top: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #1e293b;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 15px 30px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 4px 6px rgba(0,0,0,0.3);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>button {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 8px 16px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-weight: bold;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: none;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 6px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: opacity 0.2s;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>button:hover { opacity: 0.8; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>#pauseBtn { background-color: #64748b; color: white; width: 100px; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>#resetBtn { background-color: #e11d48; color: white; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.slider-container { display: flex; align-items: center; gap: 10px; font-size: 14px;}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>input[type="range"] { cursor: pointer; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h1&gt;🐟 生物富集 (Biomagnification) 动态模拟器&lt;/h1&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="game-container"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;canvas id="ecoCanvas" width="800" height="500"&gt;&lt;/canvas&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="ui-panel"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h3&gt;数据监控面板&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p style="color: #4ade80;"&gt;环境本底: 浮游植物 = &lt;span id="data-plankton"&gt;1&lt;/span&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p style="color: #60a5fa;"&gt;初级消费者: 小鱼均值 = &lt;span id="data-small"&gt;0.0&lt;/span&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p style="color: #f87171;"&gt;次级消费者: 大鱼均值 = &lt;span id="data-big"&gt;0.0&lt;/span&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="controls"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button id="pauseBtn"&gt;⏸ 暂停&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="slider-container"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;label for="speedSlider"&gt;动画速度:&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;input type="range" id="speedSlider" min="0.5" max="4" step="0.5" value="1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span id="speedValue"&gt;1.0x&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button id="resetBtn"&gt;🔄 重新开始&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const canvas = document.getElementById('ecoCanvas');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const ctx = canvas.getContext('2d');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// 参数配置</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const CONFIG = {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>numPlankton: 60,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>numSmallFish: 10,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>numBigFish: 2,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>toxinPerPlankton: 1,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>smallFishLimit: 30, // 小鱼变红阈值</p>
+<p class="p1"><span class="Apple-converted-space">            </span>bigFishLimit: 150 <span class="Apple-converted-space">  </span>// 大鱼变红阈值</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// 状态变量</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let isPaused = false;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let speedMultiplier = 1.0;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let entities = { planktons: [], smallFishes: [], bigFishes: [] };</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let animationId;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// 辅助函数：颜色计算 (从基础色过渡到红色 rgb(255,0,0))</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function getToxicColor(baseRGB, currentToxin, maxToxin) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let ratio = Math.min(currentToxin / maxToxin, 1.0);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let r = Math.floor(baseRGB[0] + (255 - baseRGB[0]) * ratio);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let g = Math.floor(baseRGB[1] * (1 - ratio));</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let b = Math.floor(baseRGB[2] * (1 - ratio));</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return `rgb(${r}, ${g}, ${b})`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// 基类：生物</p>
+<p class="p1"><span class="Apple-converted-space">        </span>class Organism {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>constructor(x, y, radius, speed, baseColor) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>this.x = x;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>this.y = y;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>this.radius = radius;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>this.baseSpeed = speed;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>this.baseColor = baseColor; // [R, G, B]</p>
+<p class="p1"><span class="Apple-converted-space">                </span>this.color = `rgb(${baseColor.join(',')})`;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// 随机方向</p>
+<p class="p1"><span class="Apple-converted-space">                </span>let angle = Math.random() * Math.PI * 2;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>this.vx = Math.cos(angle) * speed;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>this.vy = Math.sin(angle) * speed;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>this.toxin = 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>move() {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>this.x += this.vx * speedMultiplier;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>this.y += this.vy * speedMultiplier;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// 边界反弹</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (this.x &lt; this.radius || this.x &gt; canvas.width - this.radius) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>this.vx *= -1;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>this.x = Math.max(this.radius, Math.min(this.x, canvas.width - this.radius));</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (this.y &lt; this.radius || this.y &gt; canvas.height - this.radius) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>this.vy *= -1;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>this.y = Math.max(this.radius, Math.min(this.y, canvas.height - this.radius));</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// 浮游植物</p>
+<p class="p1"><span class="Apple-converted-space">        </span>class Plankton extends Organism {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>constructor() {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>super(Math.random() * canvas.width, Math.random() * canvas.height, 4, 0.5, [0, 255, 100]);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>this.toxin = CONFIG.toxinPerPlankton;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>draw() {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.beginPath();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.fillStyle = this.color;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.fill();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>respawn() {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>this.x = Math.random() * canvas.width;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>this.y = Math.random() * canvas.height;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// 小鱼</p>
+<p class="p1"><span class="Apple-converted-space">        </span>class SmallFish extends Organism {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>constructor() {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>super(Math.random() * canvas.width, Math.random() * canvas.height, 8, 2, [0, 100, 255]);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>update() {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>this.move();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>// 吃浮游生物</p>
+<p class="p1"><span class="Apple-converted-space">                </span>entities.planktons.forEach(p =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>let dist = Math.hypot(this.x - p.x, this.y - p.y);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (dist &lt; this.radius + p.radius + 10) {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>this.toxin += p.toxin;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>this.color = getToxicColor(this.baseColor, this.toxin, CONFIG.smallFishLimit);</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>p.respawn(); // 被吃掉后重生，维持生态系统</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>draw() {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>// 画个三角形模拟鱼</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.save();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.translate(this.x, this.y);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.rotate(Math.atan2(this.vy, this.vx));</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.beginPath();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.moveTo(this.radius * 2, 0);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.lineTo(-this.radius, -this.radius);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.lineTo(-this.radius, this.radius);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.closePath();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.fillStyle = this.color;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.fill();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.restore();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// 大鱼</p>
+<p class="p1"><span class="Apple-converted-space">        </span>class BigFish extends Organism {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>constructor() {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>super(Math.random() * canvas.width, Math.random() * canvas.height, 16, 1.5, [220, 220, 220]);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>update() {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>this.move();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>// 吃小鱼</p>
+<p class="p1"><span class="Apple-converted-space">                </span>entities.smallFishes.forEach(s =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>let dist = Math.hypot(this.x - s.x, this.y - s.y);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (dist &lt; this.radius + s.radius + 15) {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>this.toxin += s.toxin; // 核心：吸收小鱼所有毒素</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>this.color = getToxicColor(this.baseColor, this.toxin, CONFIG.bigFishLimit);</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>// 小鱼重生，但毒素清零</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>s.x = Math.random() * canvas.width;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>s.y = Math.random() * canvas.height;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>s.toxin = 0;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>s.color = `rgb(${s.baseColor.join(',')})`;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>draw() {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.save();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.translate(this.x, this.y);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.rotate(Math.atan2(this.vy, this.vx));</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.beginPath();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.moveTo(this.radius * 2, 0);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.lineTo(-this.radius, -this.radius);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.lineTo(-this.radius, this.radius);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.closePath();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.fillStyle = this.color;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.fill();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.lineWidth = 2;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.strokeStyle = "rgba(255,255,255,0.5)";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.stroke();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.restore();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// 初始化游戏</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function init() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>entities.planktons = Array.from({length: CONFIG.numPlankton}, () =&gt; new Plankton());</p>
+<p class="p1"><span class="Apple-converted-space">            </span>entities.smallFishes = Array.from({length: CONFIG.numSmallFish}, () =&gt; new SmallFish());</p>
+<p class="p1"><span class="Apple-converted-space">            </span>entities.bigFishes = Array.from({length: CONFIG.numBigFish}, () =&gt; new BigFish());</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if(animationId) cancelAnimationFrame(animationId);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>gameLoop();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// 更新UI面板</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function updateUI() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let totalSmallToxin = entities.smallFishes.reduce((sum, f) =&gt; sum + f.toxin, 0);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let avgSmall = totalSmallToxin / CONFIG.numSmallFish;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('data-small').innerText = avgSmall.toFixed(1);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>let totalBigToxin = entities.bigFishes.reduce((sum, f) =&gt; sum + f.toxin, 0);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let avgBig = totalBigToxin / CONFIG.numBigFish;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('data-big').innerText = avgBig.toFixed(1);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// 游戏主循环</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let frameCount = 0;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function gameLoop() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!isPaused) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>// 清屏</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.clearRect(0, 0, canvas.width, canvas.height);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// 更新并绘制</p>
+<p class="p1"><span class="Apple-converted-space">                </span>entities.planktons.forEach(p =&gt; { p.move(); p.draw(); });</p>
+<p class="p1"><span class="Apple-converted-space">                </span>entities.smallFishes.forEach(s =&gt; { s.update(); s.draw(); });</p>
+<p class="p1"><span class="Apple-converted-space">                </span>entities.bigFishes.forEach(b =&gt; { b.update(); b.draw(); });</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// 每隔几帧更新一次文字，节省性能</p>
+<p class="p1"><span class="Apple-converted-space">                </span>frameCount++;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (frameCount % 10 === 0) updateUI();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>animationId = requestAnimationFrame(gameLoop);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// UI 事件绑定</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('pauseBtn').addEventListener('click', (e) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>isPaused = !isPaused;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>e.target.innerText = isPaused ? "▶ 继续" : "⏸ 暂停";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>e.target.style.backgroundColor = isPaused ? "#3b82f6" : "#64748b";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('resetBtn').addEventListener('click', init);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('speedSlider').addEventListener('input', (e) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>speedMultiplier = parseFloat(e.target.value);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('speedValue').innerText = speedMultiplier.toFixed(1) + "x";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// 启动</p>
+<p class="p1"><span class="Apple-converted-space">        </span>init();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
